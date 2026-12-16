@@ -1,0 +1,36 @@
+{
+    "##": [
+        "模板：复制到 bucket/<app>.json 后替换所有 <...> 占位符，并删除未使用的字段。",
+        "字段顺序、格式和安全约定见 docs/conventions.md；自动更新见 docs/autoupdate.md。",
+        "有多个架构或使用安装器时，按 docs/manifest-guide.md 调整结构。"
+    ],
+    "version": "<version>",
+    "description": "<one-line description>",
+    "homepage": "https://<official-homepage>",
+    "license": "<SPDX-identifier-or-license-object>",
+    "architecture": {
+        "64bit": {
+            "url": "https://<official-download-url>",
+            "hash": "<sha256>"
+        }
+    },
+    "extract_dir": "<optional-single-root-directory>",
+    "bin": "<optional-relative-executable>",
+    "shortcuts": [
+        [
+            "<optional-relative-gui-executable>",
+            "<Shortcut label>"
+        ]
+    ],
+    "persist": "<optional-relative-data-path>",
+    "checkver": {
+        "github": "https://github.com/<owner>/<repo>"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://<download-url-with-$version>"
+            }
+        }
+    }
+}
