@@ -1,0 +1,42 @@
+{
+    "version": "0.8.0",
+    "description": "现代 Windows 任务管理器，基于 Rust 与 GPUI Kit 构建。",
+    "homepage": "https://argustask.com/",
+    "license": "AGPL-3.0-or-later",
+    "notes": "免安装版不支持应用内更新，请通过 Scoop 更新；需要特权服务时建议改用 argus-installer。",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_x64.exe#/Argus.exe",
+            "hash": "cb58ed8061b9457cd30c8088fac00eba2efef4f2d23942c8344169c26aae993b"
+        },
+        "arm64": {
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_arm64.exe#/Argus.exe",
+            "hash": "ab54b6219121f622f497afd58c12f42b5ad332bf41c4c1c3f46a0137874918cc"
+        }
+    },
+    "shortcuts": [
+        [
+            "Argus.exe",
+            "Argus"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/Ray-lea/Argus"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_x64.exe#/Argus.exe",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_arm64.exe#/Argus.exe",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt"
+                }
+            }
+        }
+    }
+}
