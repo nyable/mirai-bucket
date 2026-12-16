@@ -51,7 +51,7 @@ python .agents/skills/scoop-bucket/scripts/scoop_manifest.py validate --json
 
 - `SCHEMA001` 使用固定版本的官方 schema 做离线子集校验，涵盖 schema 中使用的 `$ref`、`anyOf`/`oneOf`、`if/then`、`pattern`、`patternProperties` 等关键字；`format: regex` 只作为注释不强制编译（Scoop 使用 .NET 正则语法，与 Python 正则存在差异）。
 - 校验器只检查静态结构和仓库约定，不验证 URL 可访问性、哈希真实性或安装行为。
-- 截止 2026-12-16 对当前 `bucket/` 的基线结果是 0 个 error、7 个 warning（字段顺序、缺 checkver/autoupdate、`process-explorer` 缺 hash）；这些历史问题不会阻止默认校验通过，但 `--strict` 会失败。新增 manifest 不能新增 warning。
+- 截止 2026-12-16 对当前 `bucket/` 的基线结果是 0 个 error、0 个 warning（`--strict` 通过）；新增 manifest 不能新增 warning。
 
 ### 1.2 自查脚本单元测试
 

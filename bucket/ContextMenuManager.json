@@ -1,24 +1,26 @@
 {
-    "version": "3.6.2.2",
-    "description": "一个管理 Windows 右键上下文菜单的程序（支持Windows 7 - 11）",
+    "version": "4.0.0.9",
+    "description": "管理 Windows 右键上下文菜单的图形界面工具。",
     "homepage": "https://github.com/Jack251970/ContextMenuManager",
-    "checkver": "github",
     "license": "GPL-3.0-only",
+    "notes": "需要 .NET 10 Windows Desktop Runtime；Windows 7/8/8.1 请使用上游 3.6.2.2 及更早版本。",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Jack251970/ContextMenuManager/releases/download/3.6.2.2/ContextMenuManager.exe",
-            "hash": "2fcb39eaf1b84aa1ba91947b008c9ddb95597c1f9e4aab96aae81d4dc808762b"
+            "url": "https://github.com/Jack251970/ContextMenuManager/releases/download/4.0.0.9/ContextMenuManager.exe",
+            "hash": "78516ece00be50d1f90427df7748d674a87ab9b1c92bf4e96adb3c0d3b2f8b52"
         }
     },
-    "bin": "ContextMenuManager.exe",
+    "shortcuts": [
+        [
+            "ContextMenuManager.exe",
+            "ContextMenuManager"
+        ]
+    ],
+    "checkver": "github",
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Jack251970/ContextMenuManager/releases/download/v$version/ContextMenuManager.exe",
-                "hash": {
-                    "url": "https://github.com/Jack251970/ContextMenuManager/releases/tag/v$version",
-                    "regex": "(?m)^\\s*([a-fA-F0-9]{64})\\s+ContextMenuManager\\.exe$"
-                }
+                "url": "https://github.com/Jack251970/ContextMenuManager/releases/download/$version/ContextMenuManager.exe"
             }
         }
     }
