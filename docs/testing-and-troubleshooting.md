@@ -117,14 +117,14 @@ python .agents/skills/scoop-bucket/scripts/scoop_manifest.py probe url https://e
 # 列出缺 checkver 的包
 .\bin\missing-checkver.ps1
 
-# Pester 测试（当前仓库是旧模板，依赖版本可能需与官方 Scoop 测试协调）
+# Pester 测试（需要 PowerShell 5.1+、Pester 5.2+ 与 BuildHelpers 2.0.1+）
 .\bin\test.ps1
 ```
 
 注意：
 
 - `checkhashes -Update` 会重写 manifest 的格式化结果，运行后检查 diff，确保没有破坏字段顺序/CRLF。
-- 当前仓库沿用旧版 BucketTemplate：`bin/test.ps1` 声明 Pester <= 4.99，而当前官方 `Import-Bucket-Tests.ps1` 要求 Pester 5.2 / BuildHelpers 2；CI 也仍是旧 Actions 配置。Pester 失败时先区分环境依赖问题与 manifest 问题；不要把该失败当作 manifest 已通过验证。
+- 仓库的 `bin/test.ps1` 与当前官方 `Import-Bucket-Tests.ps1` 对齐，要求 Pester 5.2+ 与 BuildHelpers 2.0.1+；CI 的 Windows 任务会安装并缓存这两个模块，Linux 任务会运行离线校验器及其单元测试。在 Windows 上本地运行 `.\bin\test.ps1` 前，需要先安装满足版本的 Pester 与 BuildHelpers。
 - `bin/auto-pr.ps1` 中的 upstream 还是占位符，不要在未配置时使用。
 
 ## 4. Windows 端到端（E2E）清单

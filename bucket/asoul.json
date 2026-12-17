@@ -29,10 +29,16 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/nyable/asoul/releases/download/v$version/asoul-windows-amd64.zip"
+                "url": "https://github.com/nyable/asoul/releases/download/v$version/asoul-windows-amd64.zip",
+                "hash": {
+                    "url": "$baseurl/checksums.txt"
+                }
             },
             "arm64": {
-                "url": "https://github.com/nyable/asoul/releases/download/v$version/asoul-windows-arm64.zip"
+                "url": "https://github.com/nyable/asoul/releases/download/v$version/asoul-windows-arm64.zip",
+                "hash": {
+                    "url": "$baseurl/checksums.txt"
+                }
             }
         }
     }

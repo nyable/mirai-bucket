@@ -1,48 +1,58 @@
-name: Tests
+name: CI
 
 on:
-  pull_request:
   push:
+    branches:
+      - 'master'
+  pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test_powershell:
-    name: WindowsPowerShell
-    runs-on: windows-latest
+  validate:
+    name: Static validation
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout Bucket
-        uses: actions/checkout@v2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Validate manifests
+        run: python3 .agents/skills/scoop-bucket/scripts/scoop_manifest.py validate --strict
+      - name: Run validator unit tests
+        run: python3 -m unittest discover -s .agents/skills/scoop-bucket/scripts/tests -p "test_*.py"
+
+  test:
+    name: Test
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - name: Checkout Bucket
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # Need at least 2 commits to properly gather changed files for linting
           fetch-depth: 2
           path: 'my_bucket'
       - name: Checkout Scoop
-        uses: actions/checkout@v2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ScoopInstaller/Scoop
           path: 'scoop_core'
-      - name: Init and Test
-        shell: powershell
-        run: |
-          $env:SCOOP_HOME="$(Resolve-Path '.\scoop_core')"
-          .\scoop_core\test\bin\init.ps1
-          .\my_bucket\bin\test.ps1
-  test_pwsh:
-    name: PowerShell
-    runs-on: windows-latest
-    steps:
-      - name: Checkout Bucket
-        uses: actions/checkout@v2
+      - name: Install and cache test dependencies
+        uses: potatoqualitee/psmodulecache@9e4b63833c22c1768d648e115a9c849afdda22a5 # v6.3
         with:
-          fetch-depth: 2
-          path: 'my_bucket'
-      - name: Checkout Scoop
-        uses: actions/checkout@v2
-        with:
-          repository: ScoopInstaller/Scoop
-          path: 'scoop_core'
-      - name: Init and Test
-        shell: pwsh
+          modules-to-cache: BuildHelpers, Pester
+          shell: ${{ matrix.shell }}
+      - name: Run tests
         run: |
-          $env:SCOOP_HOME="$(Resolve-Path '.\scoop_core')"
-          .\scoop_core\test\bin\init.ps1
+          $env:SCOOP_HOME="$(Convert-Path '.\scoop_core')"
           .\my_bucket\bin\test.ps1

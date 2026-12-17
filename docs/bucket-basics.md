@@ -99,7 +99,7 @@ scoop bucket rm mirai-dev
 | 上游探查 | 任意有 Python 3 的环境 | GitHub release、许可证、资产、下载 URL、SHA256、压缩包目录结构（不执行文件） |
 | 官方脚本 | Windows + Scoop | `formatjson`、`checkurls`、`checkhashes`、`checkver`、Pester 测试 |
 | 真实安装 | Windows + Scoop | 安装、启动、命令、快捷方式、环境变量、持久化、升级、卸载 |
-| CI | GitHub Actions `windows-latest` | 仓库格式、schema 等自动检查；当前工作流仍是旧模板，见下节 |
+| CI | GitHub Actions `ubuntu-latest` + `windows-latest` | Linux 运行离线校验器及单元测试，Windows 运行 Pester/schema/文件格式测试（见下节） |
 
 静态校验通过不等于 manifest 可用，最终必须在 Windows 上做真实安装测试。
 
@@ -152,6 +152,6 @@ Windows 上需要 Scoop 已安装，且通常会自动通过 `scoop prefix scoop
 
 ### 当前 CI 现状
 
-本仓库是从较早版本的 `ScoopInstaller/BucketTemplate` 生成的，目前仍保留旧版 `actions/checkout@v2`、旧版 Pester 约束（`bin/test.ps1` 最大 Pester 4.99）和未填写的 `auto-pr.ps1`。当前官方模板已改用 Pester 5 / BuildHelpers 与新版 GitHub Actions。本文档如实描述这一差异；在迁移 CI 之前，本地校验以新的 Python 校验脚本和 Windows 真实安装为主，Pester 测试失败时需区分是 manifest 问题还是旧测试依赖不兼容。
+工作流已与当前官方 `ScoopInstaller/BucketTemplate` 对齐：Actions 固定到具体版本/SHA，各工作流声明最小权限，Pester 5 / BuildHelpers 测试在 `windows-latest` 的 `powershell` 与 `pwsh` 双 shell 上运行，并新增 `ubuntu-latest` 任务执行 Python 离线校验器（`--strict`）及校验器单元测试。`bin/auto-pr.ps1` 仍保留模板占位符 `<username>/<bucketname>:main`，使用前需要自行填写或通过参数传入 upstream。
 
 官方 `Scoop-00File.Tests.ps1` 会扫描仓库非二进制文本文件，要求：无 UTF-8 BOM、以换行结尾、统一 CRLF（YAML 除外）、无行尾空格、缩进不使用 tab。因此新增 `docs/`、skill、Python 脚本等文件也必须保持 CRLF（详见 [conventions.md](conventions.md)）。

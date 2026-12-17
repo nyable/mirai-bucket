@@ -46,7 +46,7 @@
 5. **变量差异**：当前 `lib/autoupdate.ps1` 还支持 `$dotVersion`、`$urlNoExt`、`$basenameNoExt` 等 Wiki 未列出的变量；本文档的变量表按当前源码列出。
 6. **`architecture` 子字段**：源码 `arch_specific` 支持 `extract_to`，但当前 schema 的 architecture 子对象不包含 `extract_to`，因此文档建议放顶层。schema 也补充了 Wiki 未列的 `env_add_path`、`env_set`、`pre_uninstall`、`post_uninstall`、`checkver` 等架构字段。
 7. **`_comment`**：当前 schema 仍允许但 deprecated，新包应使用 `##`。
-8. **`ScoopInstaller/GithubActions` 行动**：README 展示的现代工作流使用 `actions/checkout` 版本、权限声明和 Pester 5 测试；本仓库当前仍保留旧模板（Actions v2、Pester 4 约束、`auto-pr.ps1` 占位符），文档已如实标注，迁移是单独事项。
+8. **`ScoopInstaller/GithubActions` 行动**：README 展示的现代工作流使用固定版本的 `actions/checkout`、权限声明和 Pester 5 测试；本仓库工作流已按当前官方 `BucketTemplate` 对齐，并增加 Linux 离线校验任务（`auto-pr.ps1` 仍保留模板占位符，使用前需填写 upstream）。
 9. **`persist` 空目标**：源码在源和目标都不存在时创建空目录，并将默认行为保留给目录持久化；文件持久化需在 `pre_install` 创建源文件，文档已补充该实践注意点。
 10. **ARM64 回退**：无显式 arm64 资产时，Win11（build >= 22000）回退到 64bit，Win10 回退到 32bit；文档在 architecture 节记录了这一行为。
 
